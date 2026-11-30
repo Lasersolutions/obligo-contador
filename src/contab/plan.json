@@ -1,0 +1,84 @@
+{
+  "_nota": "Plan de cuentas y reglas de clasificación. Lo usan Obligo (motor.js) y el generador del Excel de estados contables: un solo lugar para cambiar cómo se clasifica cada movimiento. Las reglas se aplican en orden; gana la primera que coincide. Las condiciones son expresiones regulares sin distinguir mayúsculas.",
+  "cuentas": [
+    {"cod": "4.1", "nombre": "Ventas de obras y servicios", "grupo": "ING"},
+    {"cod": "5.1", "nombre": "Materiales e insumos", "grupo": "COSTO"},
+    {"cod": "5.2", "nombre": "Sueldos de taller", "grupo": "COSTO"},
+    {"cod": "5.3", "nombre": "Aportes y cargas sociales (BPS / BSE)", "grupo": "COSTO"},
+    {"cod": "5.4", "nombre": "Mano de obra tercerizada", "grupo": "COSTO"},
+    {"cod": "5.5", "nombre": "Gastos de taller (alquiler, energía, fletes, mantenimiento)", "grupo": "COSTO"},
+    {"cod": "6.1", "nombre": "Sueldos de administración", "grupo": "ADM"},
+    {"cod": "6.2", "nombre": "Honorarios profesionales y trámites", "grupo": "ADM"},
+    {"cod": "6.3", "nombre": "Servicios y comunicaciones", "grupo": "ADM"},
+    {"cod": "6.4", "nombre": "Gastos de administración varios", "grupo": "ADM"},
+    {"cod": "6.5", "nombre": "Publicidad y marketing", "grupo": "COM"},
+    {"cod": "6.6", "nombre": "Comisiones", "grupo": "COM"},
+    {"cod": "8.1", "nombre": "Impuestos DGI (IRAE, Patrimonio, IVA)", "grupo": "IMP"},
+    {"cod": "9.1", "nombre": "Ajustes de saldos con proveedores", "grupo": "EXT"},
+    {"cod": "9.8", "nombre": "Transferencias sin identificar", "grupo": "EXT"},
+    {"cod": "9.9", "nombre": "Otros gastos sin clasificar", "grupo": "EXT"}
+  ],
+  "grupos": {
+    "ING": "Ingresos operativos",
+    "COSTO": "Costo de producción",
+    "ADM": "Gastos de administración",
+    "COM": "Gastos de comercialización",
+    "IMP": "Impuestos a la renta y al patrimonio",
+    "EXT": "Ajustes y partidas a revisar"
+  },
+  "fuentes": {
+    "ingresos": {"hoja": "INGRESOS", "rango": "A5:K",
+      "columnas": {"fecha": "Fecha", "proyecto": "N°Proyecto", "tercero": "Cliente", "medio": "Medio", "moneda": "Moneda", "importe": "Importe", "concepto": "Concepto", "facturado": "Facturado", "usd": "USDeq"}},
+    "compras": {"hoja": "COMPRAS", "rango": "A5:N",
+      "columnas": {"fecha": "Fecha", "cat": "Tipo", "tercero": "Proveedor", "proyecto": "N°Proyecto", "centro": "Centro de costos", "moneda": "Moneda", "importe": "Importe", "factura": "Factura", "concepto": "Concepto / Área", "usd": "USD eq. (interno)"}},
+    "egresos": {"hoja": "EGRESOS", "rango": "A5:O",
+      "columnas": {"fecha": "Fecha", "cat": "Categoría", "tercero": "Beneficiario (proveedor/empleado)", "proyecto": "N°Proyecto", "centro": "Centro de costos", "moneda": "Moneda", "importe": "Importe", "medio": "Medio", "concepto": "Concepto / Detalle", "usd": "USDeq (interno)"}},
+    "proyectos": {"hoja": "PROYECTOS", "rango": "A5:O",
+      "columnas": {"num": "N°", "nombre": "Obra / Proyecto", "cliente": "Cliente", "estado": "Estado", "cotizado": "Cotizado", "cobrado": "Cobrado", "egresos": "Egresos", "porCobrar": "Por cobrar", "factura": "Factura", "inicio": "Fecha inicio"}},
+    "proveedores": {"hoja": "PROVEEDORES", "rango": "A6:J",
+      "columnas": {"num": "N°", "nombre": "Proveedor", "saldoUSD": "Saldo USD", "saldoUYU": "Saldo $U", "saldo": "Saldo total (USD eq.)"}},
+    "cajaChica": {"hoja": "CAJA CHICA", "rango": "A1:B12", "etiquetas": {"saldoUYU": "SALDO UYU", "saldoUSD": "SALDO USD"}},
+    "control": {"hoja": "TABLERO", "columnas": {"mes": "Mes", "entro": "Entró", "salio": "Salió", "movimientos": "Movimientos cargados"}}
+  },
+  "reglas": {
+    "ingresos": [
+      {"cuenta": "4.1"}
+    ],
+    "compras": [
+      {"si": {"cat": "^ajuste"}, "cuenta": "9.1"},
+      {"si": {"cat": "^pago"}, "cuenta": "NO_RESULTADO", "alerta": "Pago cargado en la hoja de COMPRAS"},
+      {"si": {"centro": "marketing"}, "cuenta": "6.5"},
+      {"si": {"centro": "administraci|otros"}, "cuenta": "6.4"},
+      {"cuenta": "5.1"}
+    ],
+    "egresos": [
+      {"si": {"cat": "pago a proveedor"}, "cuenta": "PAGO_PROVEEDOR"},
+      {"si": {"cat": "sueldo", "centro": "administraci"}, "cuenta": "6.1"},
+      {"si": {"cat": "sueldo"}, "cuenta": "5.2"},
+      {"si": {"cat": "impuesto", "concepto": "dgi|irae|iva|patrimonio|icosa"}, "cuenta": "8.1"},
+      {"si": {"cat": "impuesto"}, "cuenta": "5.3"},
+      {"si": {"concepto": "^c/ahorro|transferencia"}, "cuenta": "9.8"},
+      {"si": {"concepto": "honorario|contador|escriban|testimonio|constituci"}, "cuenta": "6.2"},
+      {"si": {"concepto": "publicidad|instagram|sorteo|marketing"}, "cuenta": "6.5"},
+      {"si": {"concepto": "comisi"}, "cuenta": "6.6"},
+      {"si": {"concepto": "galp[oó]n|alquiler|l[aá]ser|flete|nafta|gasoil|aceite|t[eé]rmica|relleno|herramienta"}, "cuenta": "5.5"},
+      {"si": {"concepto": "\\bute\\b|antel|facturaci[oó]n electr|internet|software|c[aá]mara"}, "cuenta": "6.3"},
+      {"si": {"cat": "terciarizado|mano de obra"}, "cuenta": "5.4"},
+      {"si": {"concepto": "mano de obra|electricista|pilotines|saldo .*casa|cerramiento|terreno|unid|avance de obra|\\b\\d+ ?h\\b"}, "cuenta": "5.4"},
+      {"si": {"centro": "marketing"}, "cuenta": "6.5"},
+      {"si": {"centro": "taller|obras|terciarizados"}, "cuenta": "5.5"},
+      {"si": {"centro": "administraci|caja chica"}, "cuenta": "6.4"},
+      {"cuenta": "9.9"}
+    ]
+  },
+  "flujo": {
+    "_nota": "Categorías del estado de flujo de efectivo (método directo), por la categoría del egreso.",
+    "egresos": [
+      {"si": {"cat": "pago a proveedor"}, "linea": "Pagos a proveedores"},
+      {"si": {"cat": "sueldo"}, "linea": "Sueldos"},
+      {"si": {"cat": "impuesto"}, "linea": "Aportes e impuestos"},
+      {"si": {"cat": "terciarizado|mano de obra"}, "linea": "Mano de obra tercerizada"},
+      {"linea": "Otros pagos y gastos directos"}
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "prioridad": 1,
+  "area": "Disponibilidades",
+  "falta": "No hay saldos de bancos (Scotia, BROU), Prex, Mercado Pago ni efectivo. 81% de los pagos no dice con qué medio se hicieron.",
+  "como": "Hoja nueva BANCOS: una fila por cuenta con saldo inicial, y en EGRESOS e INGRESOS la columna «Medio» obligatoria (validación de datos). Cada mes, conciliar el saldo calculado contra el estado de cuenta.",
+  "plazo": "1 semana"
+ },
+ {
+  "prioridad": 1,
+  "area": "Aportes y cuentas con socios",
+  "falta": "El ejercicio cerró con más pagos que cobros. Esa plata vino de algún lado (socios, banco, préstamos) y no está registrada.",
+  "como": "Hoja SOCIOS: aportes, préstamos de socios y retiros, con fecha y medio. Identificar obras hechas para socios o vinculados (columna «Vinculado» en PROYECTOS).",
+  "plazo": "1 semana"
+ },
+ {
+  "prioridad": 1,
+  "area": "IVA",
+  "falta": "Ventas y compras se cargan por el total, sin separar IVA. No existe IVA compras, IVA ventas ni IVA a pagar.",
+  "como": "En INGRESOS y COMPRAS: columnas Neto, IVA, Total y N.º de CFE. Una hoja IVA que reste IVA ventas − IVA compras por mes y lo compare con el formulario 2/176 presentado.",
+  "plazo": "2 semanas"
+ },
+ {
+  "prioridad": 1,
+  "area": "Comprobantes de compras",
+  "falta": "La mitad de las compras de materiales no tiene número de factura.",
+  "como": "Hacer obligatorio «Factura» en COMPRAS (salvo caja chica). Sin factura, el gasto no se deduce en IRAE y se pierde el IVA compras.",
+  "plazo": "Inmediato"
+ },
+ {
+  "prioridad": 2,
+  "area": "Bienes de uso",
+  "falta": "Máquinas (láser, plegadora, soldadoras), herramientas y vehículos no figuran como activo; las compras de herramientas se van a gasto.",
+  "como": "Hoja BIENES DE USO: bien, fecha de compra, costo, vida útil, amortización mensual. Las compras de herramientas de más de US$ 500 van ahí, no a gasto.",
+  "plazo": "1 mes"
+ },
+ {
+  "prioridad": 2,
+  "area": "Sueldos, aguinaldo y licencia a pagar",
+  "falta": "Los sueldos se registran al pagarse. Falta la deuda del último mes y la provisión de aguinaldo y licencia.",
+  "como": "En EMPLEADOS: sueldo nominal del mes + 1/12 de aguinaldo + licencia y salario vacacional. Total a pagar al cierre = provisión.",
+  "plazo": "2 semanas"
+ },
+ {
+  "prioridad": 2,
+  "area": "Asignación de costos a obras",
+  "falta": "Casi tres cuartos de los costos quedan en «Residual taller»: la rentabilidad por obra está sobreestimada.",
+  "como": "Usar la hoja MANO DE OBRA (horas por obra) para repartir sueldos de taller; prorratear alquiler, energía y consumibles por horas. Cargar siempre N.º de proyecto en compras de materiales.",
+  "plazo": "1 mes"
+ },
+ {
+  "prioridad": 2,
+  "area": "Proveedores",
+  "falta": "Hubo ajustes de saldo grandes contra los estados de cuenta (compras y pagos que nunca se cargaron).",
+  "como": "Conciliar cada proveedor contra su estado de cuenta todos los meses, no una vez al año. Un pago nunca se carga en COMPRAS.",
+  "plazo": "Mensual"
+ },
+ {
+  "prioridad": 2,
+  "area": "Caja chica",
+  "falta": "Saldo negativo: se registraron más gastos que reposiciones.",
+  "como": "Fondo fijo (ej. $U 10.000). Se repone contra rendición con comprobantes. El saldo nunca puede ser negativo: si lo es, falta cargar una reposición.",
+  "plazo": "Inmediato"
+ },
+ {
+  "prioridad": 3,
+  "area": "Créditos y anticipos de clientes",
+  "falta": "Sólo se registra lo cobrado. No hay cuenta corriente de clientes ni anticipos (señas).",
+  "como": "En PROYECTOS: facturado acumulado y % de avance. Venta = cotizado × avance; lo cobrado de más es anticipo (pasivo), lo facturado sin cobrar es crédito (activo).",
+  "plazo": "1 mes"
+ },
+ {
+  "prioridad": 3,
+  "area": "Inventario de materiales",
+  "falta": "No hay stock: toda compra de material es gasto en el momento.",
+  "como": "Conteo físico trimestral de chapa, perfiles y consumibles, valorizado al último costo. Cargarlo en Supuestos.",
+  "plazo": "Trimestral"
+ },
+ {
+  "prioridad": 3,
+  "area": "Tipo de cambio",
+  "falta": "Se usa un TC fijo de 40,5 para todo el año.",
+  "como": "TC del día (BCU) en cada movimiento en pesos. La diferencia con el TC de cierre es resultado por diferencia de cambio.",
+  "plazo": "1 mes"
+ },
+ {
+  "prioridad": 3,
+  "area": "Calidad de carga",
+  "falta": "Muchos egresos sin concepto, sin centro de costos o clasificados como «Otro».",
+  "como": "Validación de datos en Sheets: Centro de costos y Concepto obligatorios; eliminar «Otro» de las categorías o pedir detalle cuando se use.",
+  "plazo": "Inmediato"
+ },
+ {
+  "prioridad": 3,
+  "area": "Cierre mensual",
+  "falta": "No hay una rutina de cierre.",
+  "como": "Checklist del día 5: conciliar bancos y caja chica, conciliar 3 proveedores principales, cargar boletos BPS/DGI del mes, revisar obras terminadas que deben. Obligo marca lo que falta.",
+  "plazo": "Mensual"
+ }
+]
